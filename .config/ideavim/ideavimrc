@@ -1,0 +1,206 @@
+" ~/.config/ideavim/ideavimrc -- mirrors ~/.config/nvim in CLion
+" (PyCharm and Rider read this file too; CLion-only actions just do nothing there)
+" Keys that must also work outside the editor (Copilot accept, chat) live in the
+" CLion keymap "Neovim": ~/.config/JetBrains/CLion2026.2/keymaps/Neovim.xml
+" Action ids verified against CLion 2026.2 (Nova) and IdeaVim 2.48 EAP. To find any other id:
+"   :set trackactionids   then run the action from a menu and IdeaVim shows its id
+
+let mapleader = " "
+
+" --- init.lua options IdeaVim supports; tabstop/shiftwidth/expandtab come from the IDE code style
+set number relativenumber
+set scrolloff=8
+set ignorecase smartcase
+set incsearch hlsearch
+set inccommand=split
+set cursorline
+" IDE "Show whitespaces", limited to trailing ones (like listchars) in the IDE settings
+set list
+set ideajoin
+" global marks mA..mZ become IDE bookmarks (Shift+F11 lists them)
+set ideamarks
+
+" --- plugins bundled with IdeaVim
+" vim.hl.on_yank
+set highlightedyank
+" nvim's built-in gc / gcc
+set commentary
+" nvim-surround
+set surround
+set matchit
+" nvim-treesitter-textobjects: ia / aa
+set argtextobj
+" nvim-treesitter-textobjects: am / im and ac; these find functions and classes through PSI,
+" which knows Java/Kotlin/Python/Go/JS but probably not C++ under Nova
+set functextobj
+set classtextobj
+" oil.nvim: vim keys in the Project view, with oil's bindings where they exist
+set NERDTree
+let g:NERDTreeMapJumpParent = "-"
+let g:NERDTreeMapJumpRoot = "_"
+let g:NERDTreeMapOpenVSplit = "<C-s>"
+let g:NERDTreeMapOpenSplit = "<C-h>"
+let g:NERDTreeMapOpenInTab = "<C-t>"
+let g:NERDTreeMapPreview = "<C-p>"
+let g:NERDTreeMapRefresh = "<C-l>"
+let g:NERDTreeMapToggleHidden = "g."
+
+" which-key.nvim groups; install the Which-Key plugin from the Marketplace, then uncomment
+" set which-key
+" set notimeout
+let g:WhichKeyDesc_find = "<leader>f find"
+let g:WhichKeyDesc_code = "<leader>c code"
+let g:WhichKeyDesc_debug = "<leader>d debug"
+let g:WhichKeyDesc_git = "<leader>g git"
+let g:WhichKeyDesc_lists = "<leader>x lists"
+let g:WhichKeyDesc_toggle = "<leader>t toggle"
+let g:WhichKeyDesc_run = "<leader>r run"
+let g:WhichKeyDesc_ai = "<leader>a ai"
+
+" clear search highlights
+nnoremap <Esc> :nohlsearch<CR>
+
+" --- code
+" no errors-only action: search "Next Error" in Settings to make F2 skip warnings
+nmap ]e <Action>(GotoNextError)
+nmap [e <Action>(GotoPreviousError)
+nmap <leader>cf <Action>(ReformatCode)
+xmap <leader>cf <Action>(ReformatCode)
+nmap <leader>cs <Action>(MoveElementRight)
+nmap <leader>cS <Action>(MoveElementLeft)
+" snacks.words
+nmap ]] <Action>(GotoNextElementUnderCaretUsage)
+nmap [[ <Action>(GotoPrevElementUnderCaretUsage)
+" closest to treesitter-context: the enclosing block's opening brace
+nmap [x <Action>(EditorCodeBlockStart)
+
+" --- nvim-treesitter-textobjects (no CLion action for ]c [c ]C [C class jumps)
+nmap ]f <Action>(MethodDown)
+nmap [f <Action>(MethodUp)
+" IdeaVim's method-end motion is built on the Structure view; may not move in C++ under Nova
+noremap ]F ]M
+noremap [F [M
+xmap af <Plug>(textobj-function-am)
+omap af <Plug>(textobj-function-am)
+xmap if <Plug>(textobj-function-im)
+omap if <Plug>(textobj-function-im)
+" ac comes from classtextobj as is; it has no ic
+" closest to @local.scope: the enclosing {} block
+xnoremap as aB
+onoremap as aB
+" nvim 0.12 incremental selection (van / vin)
+xmap an <Action>(EditorSelectWord)
+xmap in <Action>(EditorUnSelectWord)
+
+" --- find (telescope)
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fg <Action>(FindInPath)
+" select the word first so Find in Files is prefilled with it
+nmap <leader>fw viw<Action>(FindInPath)
+nmap <leader>fb <Action>(Switcher)
+nmap <leader>fo <Action>(RecentFiles)
+nmap <leader>fh <Action>(HelpTopics)
+nmap <leader>fk <Action>(GotoAction)
+nmap <leader>fs <Action>(FileStructurePopup)
+nmap <leader>fS <Action>(GotoSymbol)
+nmap <leader>fr <Action>(ShowUsages)
+" opens on callers; the Callee Hierarchy toolbar button flips it
+nmap <leader>fc <Action>(CallHierarchy)
+nmap <leader>fC <Action>(CallHierarchy)
+nmap <leader>fi <Action>(GotoImplementation)
+nmap <leader>ft <Action>(TypeHierarchy)
+nmap <leader>fT <Action>(GotoSuperMethod)
+" closest thing to telescope resume: previous usage searches stay as tabs here
+nmap <leader>fl <Action>(ActivateFindToolWindow)
+nmap <leader>fj <Action>(RecentLocations)
+nmap <leader>/ <Action>(Find)
+
+" --- debug (nvim-dap); outside the editor use CLion's F7/F8/Shift+F8/F9
+nmap <leader>dc <Action>(Resume)
+nmap <leader>dl <Action>(Debug)
+nmap <leader>do <Action>(StepOver)
+nmap <leader>di <Action>(StepInto)
+nmap <leader>dO <Action>(StepOut)
+nmap <leader>dC <Action>(RunToCursor)
+nmap <leader>db <Action>(ToggleLineBreakpoint)
+" on a line with a breakpoint this edits its condition
+nmap <leader>dB <Action>(ViewBreakpoints)
+nmap <leader>dw <Action>(Debugger.AddToWatch)
+nmap <leader>dq <Action>(Stop)
+nmap <leader>dv <Action>(ActivateDebugToolWindow)
+
+" --- run (overseer)
+nmap <leader>rr <Action>(ChooseRunConfiguration)
+nmap <leader>rb <Action>(CompileDirty)
+nmap <leader>rt <Action>(ActivateRunToolWindow)
+nmap <leader>rl <Action>(Run)
+
+" --- oil
+nmap <leader>- <Action>(SelectInProjectView)
+
+" --- lsp (yours plus nvim defaults grn gra gri grr grt gO K ]d [d <C-w>d i_<C-s>)
+" CLion flips declaration <-> definition on repeat, like clangd
+nmap gd <Action>(GotoDeclaration)
+nmap gD <Action>(GotoDeclaration)
+nmap grt <Action>(GotoTypeDeclaration)
+nmap grr <Action>(ShowUsages)
+nmap gri <Action>(GotoImplementation)
+nmap grn <Action>(RenameElement)
+nmap gra <Action>(ShowIntentionActions)
+xmap gra <Action>(ShowIntentionActions)
+nmap gO <Action>(FileStructurePopup)
+nmap K <Action>(QuickJavaDoc)
+" peek definition, like <C-w>} in nvim
+nmap <C-w>} <Action>(QuickImplementations)
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)
+nmap <C-w>d <Action>(ShowErrorDescription)
+imap <C-s> <Action>(ParameterInfo)
+
+" --- completion (blink.cmp default preset); <C-space>, <C-n>/<C-p> and <Tab> already work
+imap <C-y> <Action>(EditorChooseLookupItem)
+imap <C-k> <Action>(ParameterInfo)
+
+" --- git (gitsigns)
+nmap ]h <Action>(VcsShowNextChangeMarker)
+nmap [h <Action>(VcsShowPrevChangeMarker)
+nmap <leader>gp <Action>(VcsShowCurrentChangeMarker)
+nmap <leader>gr <Action>(Vcs.RollbackChangedLines)
+xmap <leader>gr <Action>(Vcs.RollbackChangedLines)
+" needs Settings > Version Control > Git > Enable staging area
+nmap <leader>gS <Action>(Git.Stage.Add)
+nmap <leader>gR <Action>(ChangesView.Revert)
+nmap <leader>gb <Action>(GitToolBox.BlameDetails)
+nmap <leader>gB <Action>(Annotate)
+nmap <leader>gd <Action>(Compare.SameVersion)
+
+" --- lists (trouble)
+nmap <leader>xx <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>xX <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>xs <Action>(ActivateStructureToolWindow)
+nmap <leader>xl <Action>(FindUsages)
+nmap <leader>xL <Action>(ActivateFindToolWindow)
+nmap <leader>xQ <Action>(ActivateFindToolWindow)
+
+" --- toggle
+nmap <leader>tz <Action>(ToggleDistractionFreeMode)
+nmap <leader>th <Action>(ToggleInlayHintsGloballyAction)
+" copilot.lua auto-trigger; the status menu has the completions on/off switch
+nmap <leader>tc <Action>(copilot.openStatus)
+
+" --- c++ switch header and source (classic engine: CIDR.Lang.SwitchHeaderSource)
+nmap gh <Action>(SwitchHeaderSource)
+
+" --- commenting
+nmap gco ox<Esc>gccA<BS>
+nmap gcO Ox<Esc>gccA<BS>
+
+" --- ai (copilot.lua, agentic.nvim); <M-l> accept and <C-'> add-to-chat are in the keymap
+nmap <leader>ap <Action>(copilot.openCopilot)
+" also in the keymap, repeated here in case IdeaVim keeps <C-\> for itself in the editor
+nmap <C-\> <Action>(ActivateGitHubCopilotChatToolWindow)
+xmap <C-\> <Action>(ActivateGitHubCopilotChatToolWindow)
+imap <C-\> <Action>(ActivateGitHubCopilotChatToolWindow)
+
+" not available in CLion: <leader>gs ih <leader>xd <leader>du <leader>dd <leader>cv
+" <leader>ad <leader>aD <C-,> <A-i>r

@@ -1,0 +1,11 @@
+[Unit]
+Description=PulseAudio tray applet
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/pasystray
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,4 @@
+#!/bin/sh
+
+xrandr --current --output eDP-1 --auto $(xrandr --current | awk '$2 == "connected" && $1 != "eDP-1" {printf "--output %s --off ", $1}')
+autorandr --change --force --default default

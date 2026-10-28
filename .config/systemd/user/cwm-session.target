@@ -1,0 +1,8 @@
+# Started from ~/.xinitrc once X is up and stopped when cwm exits.
+# graphical-session.target cannot be started by hand, it has to be bound to a
+# session target like this one; everything WantedBy=graphical-session.target
+# then starts with the session.
+[Unit]
+Description=cwm X session
+Documentation=man:systemd.special(7)
+BindsTo=graphical-session.target

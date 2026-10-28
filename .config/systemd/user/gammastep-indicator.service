@@ -1,0 +1,11 @@
+[Unit]
+Description=Gammastep colour temperature with tray indicator
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/gammastep-indicator -l manual -l 50.43:16.15
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

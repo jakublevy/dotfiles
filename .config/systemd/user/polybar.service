@@ -1,0 +1,15 @@
+[Unit]
+Description=Polybar on every monitor
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# launch.sh starts one bar per monitor and waits for them, so restarting this
+# unit (autorandr postswitch) moves the bars to the new monitors.
+ExecStart=%h/.config/polybar/launch.sh
+# The bars normally exit in well under a second; once one hung for a minute
+# on a restart, leaving no bar and blocking the session from stopping.
+TimeoutStopSec=5s
+
+[Install]
+WantedBy=graphical-session.target

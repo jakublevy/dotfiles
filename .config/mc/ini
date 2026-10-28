@@ -88,7 +88,7 @@ skin=yadt256
 [Layout]
 output_lines=0
 left_panel_size=106
-top_panel_size=28
+top_panel_size=35
 message_visible=false
 keybar_visible=true
 xterm_title=true
@@ -115,18 +115,20 @@ clipboard_paste=
 base_color=
 alacritty=
 color_terminals=
+linux=
+xterm-256color=
 
 [Panels]
 show_mini_info=true
 kilobyte_si=false
-mix_all_files=false
+mix_all_files=true
 show_backups=true
 show_dot_files=true
 fast_reload=false
 fast_reload_msg_shown=false
 mark_moves_down=true
 reverse_files_only=true
-auto_save_setup_panels=false
+auto_save_setup_panels=true
 navigate_with_arrows=false
 panel_scroll_pages=true
 panel_scroll_center=false
@@ -139,7 +141,7 @@ select_flags=6
 simple_swap=false
 
 [Panelize]
-Modified git files=git ls-files --modified
 Find SUID and SGID programs=find . \\( \\( -perm -04000 -a -perm /011 \\) -o \\( -perm -02000 -a -perm /01 \\) \\) -print
+Modified git files=git ls-files --modified
 Find rejects after patching=find . -name \\*.rej -print
 Find *.orig after patching=find . -name \\*.orig -print

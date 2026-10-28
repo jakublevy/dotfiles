@@ -2,7 +2,7 @@
 size = 11
 
 [font.normal]
-family = "terminal"
+family = "JetbrainsMono Nerd Font"
 
 [window]
 dimensions = { columns = 80, lines = 24 }
@@ -21,4 +21,4 @@ bindings = [
 
 [env]
 WINIT_X11_SCALE_FACTOR = "1.0"
-TERM = "xterm-256color"
+#TERM = "xterm-256color"
