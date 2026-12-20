@@ -1,6 +1,6 @@
-# English and Czech QWERTY layout ALT+Shift toggle xkb fallback
-# without IMF, load keys remap
-setxkbmap -layout "us,cz" -variant ",qwerty" -option grp:alt_shift_toggle
+# English and Czech QWERTY layouts, plain Ctrl+` (Ctrl+; on cz) toggles.
+# See ~/.xkb/keymap/mykbd.
+xkbcomp -w 0 -I"$HOME/.config/xkb" "$HOME/.config/xkb/keymap/mykbd" "$DISPLAY"
 
 [ -f ~/.Xresources ] && xrdb -merge ~/.Xresources
 
