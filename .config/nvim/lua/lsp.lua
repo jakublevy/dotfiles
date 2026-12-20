@@ -48,7 +48,7 @@ vim.lsp.config('bash-language-server', {
 -- gitlab ci
 vim.lsp.config('gitlab_ci_ls', {
     cmd = { 'gitlab-ci-ls' },
-    filetypes = { 'yaml.gitlab' },
+    filetypes = { 'yaml.gitlab', 'yaml' },
     root_markers = { '.gitlab-ci.yml', '.gitlab-ci.yaml', '.git' },
 })
 

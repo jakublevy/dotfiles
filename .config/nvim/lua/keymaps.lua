@@ -63,6 +63,7 @@ vim.keymap.set({ "x", "o" }, "as", function() treesitter_select.select_textobjec
 vim.keymap.set({ 'x', 'o' }, 'af', function() treesitter_select.select_textobject('@function.outer', 'textobjects') end, { desc = 'Around function' })
 vim.keymap.set({ 'x', 'o' }, 'if', function() treesitter_select.select_textobject('@function.inner', 'textobjects') end, { desc = 'Inside function' })
 vim.keymap.set({ 'x', 'o' }, 'ia', function() treesitter_select.select_textobject('@parameter.inner', 'textobjects') end, { desc = 'Inside argument' })
+vim.keymap.set({ 'x', 'o' }, 'aa', function() treesitter_select.select_textobject('@parameter.outer', 'textobjects') end, { desc = 'Around argument' })
 
 
 -- find
@@ -168,13 +169,27 @@ vim.keymap.set('n', '<leader>tc', function() require('copilot.suggestion').toggl
 vim.keymap.set('n', '<leader>th', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end, { desc = 'Inlay hints' })
 
 -- c++ switch header and source
-vim.keymap.set('n', 'gh', function()
-  local clangd = vim.lsp.get_clients({ bufnr = 0, name = 'clangd' })[1]
-  if not clangd then return end
-  clangd:request('textDocument/switchSourceHeader', vim.lsp.util.make_text_document_params(0), function(err, uri)
-    if not err and uri then vim.cmd.edit(vim.uri_to_fname(uri)) end
-  end, 0)
-end, { desc = 'Switch header/source' })
+vim.api.nvim_create_autocmd('LspAttach', {
+    callback = function(ev)
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+        if not client or client.name ~= 'clangd' then return end
+        vim.keymap.set('n', 'gh', function()
+          client:request('textDocument/switchSourceHeader', vim.lsp.util.make_text_document_params(0), function(err, uri)
+            if not err and uri then vim.cmd.edit(vim.uri_to_fname(uri)) end
+          end, 0)
+        end, { desc = 'Switch header/source' })
+    end
+})
+
+
+
+--vim.keymap.set('n', 'gh', function()
+--  local clangd = vim.lsp.get_clients({ bufnr = 0, name = 'clangd' })[1]
+--  if not clangd then return end
+--  clangd:request('textDocument/switchSourceHeader', vim.lsp.util.make_text_document_params(0), function(err, uri)
+--    if not err and uri then vim.cmd.edit(vim.uri_to_fname(uri)) end
+--  end, 0)
+--end, { desc = 'Switch header/source' })
 
 -- commenting
 vim.keymap.set("n", "gco", "o<Esc>Vcx<Esc><Cmd>normal gcc<CR>fxa<BS>", { desc = "Add comment below" })

@@ -1,0 +1,12 @@
+default partial xkb_types "default" {
+    virtual_modifiers LevelThree, Alt, Super;
+
+    type "FOUR_LEVEL_CTRL_TOGGLE" {
+        modifiers = Shift + LevelThree + Control + Alt + Super;
+        map[None]             = Level1;
+        map[Shift]            = Level2;
+        map[LevelThree]       = Level3;
+        map[Shift+LevelThree] = Level4;
+        map[Control]          = Level5;
+    };
+};
